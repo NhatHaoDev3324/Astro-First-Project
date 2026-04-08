@@ -1,10 +1,12 @@
 ---
+const baseUrl = import.meta.env.BASE_URL;
+
 const links = [
-	{ href: '/', label: 'Trang chủ' },
-	{ href: '/gioi-thieu', label: 'Giới thiệu' },
-	{ href: '/tong-quan', label: 'Tổng quan' },
-	{ href: '/huong-dan', label: 'Hướng dẫn' },
-	{ href: '/demo', label: 'Demo' },
+	{ href: baseUrl, label: 'Trang chủ' },
+	{ href: `${baseUrl}/gioi-thieu`.replace(/\/+/g, '/'), label: 'Giới thiệu' },
+	{ href: `${baseUrl}/tong-quan`.replace(/\/+/g, '/'), label: 'Tổng quan' },
+	{ href: `${baseUrl}/huong-dan`.replace(/\/+/g, '/'), label: 'Hướng dẫn' },
+	{ href: `${baseUrl}/demo`.replace(/\/+/g, '/'), label: 'Demo' },
 ];
 
 const currentPath = Astro.url.pathname;
@@ -14,7 +16,7 @@ const currentPath = Astro.url.pathname;
 	<div class="relative overflow-hidden rounded-4xl border border-white/20 bg-white/70 backdrop-blur-2xl shadow-[0_8px_32px_rgba(0,0,0,0.12)] transition-all duration-500" data-header-container>
 		<div class="flex h-16 items-center justify-between px-6 sm:px-8">
 			<!-- Logo -->
-			<a href="/" class="group flex items-center gap-3 no-underline">
+			<a href={baseUrl} class="group flex items-center gap-3 no-underline">
 				<div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-linear-to-br from-orange-500 to-orange-600 text-white shadow-lg shadow-orange-500/30 transition-transform duration-300 group-hover:scale-110">
 					<svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
 						<path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round"/>
