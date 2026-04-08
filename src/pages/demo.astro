@@ -1,0 +1,41 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Counter from '../components/Counter.jsx';
+---
+
+<Layout
+	title="Demo Astro và React"
+	description="Trang demo cho thấy cách Astro kết hợp với React component có tương tác."
+>
+	<Header />
+
+	<main class="mx-auto w-full max-w-7xl px-4 py-6 pb-16 sm:px-6 lg:px-8 lg:py-10 lg:pb-20">
+		<section class="rounded-[1.75rem] border border-stone-700/10 bg-stone-50/80 p-5 shadow-[0_20px_50px_rgba(63,37,18,0.12)] sm:p-8">
+			<SectionHeading
+				eyebrow="Demo"
+				title="Astro + React"
+				description="Trang này minh họa một cách dùng phổ biến: layout và nội dung tổng thể là Astro, còn widget nhỏ có state thì dùng React."
+			/>
+
+			<div class="mt-8 grid gap-4 lg:grid-cols-2">
+				<article class="rounded-3xl border border-stone-700/10 bg-stone-50/80 p-5 shadow-[0_20px_50px_rgba(63,37,18,0.12)]">
+					<h2 class="mb-3 text-[1.3rem]">Astro render phần khung</h2>
+					<p class="text-[1.05rem] leading-7 text-stone-600">
+						Header, title, đoạn mô tả và card bên trái là HTML được render sẵn từ Astro.
+					</p>
+				</article>
+
+				<article class="flex flex-col gap-4 rounded-3xl border border-stone-700/10 bg-stone-50/80 p-5 shadow-[0_20px_50px_rgba(63,37,18,0.12)]">
+					<h2 class="mb-3 text-[1.3rem]">React xử lý tương tác</h2>
+					<p class="text-[1.05rem] leading-7 text-stone-600">
+						Chỉ component này được hydrate trên client. Bạn có thể thay đổi nó mà không cần
+						biến toàn bộ trang thành app React.
+					</p>
+					<Counter client:load />
+				</article>
+			</div>
+		</section>
+	</main>
+</Layout>

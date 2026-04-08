@@ -1,0 +1,48 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+---
+
+<Layout
+	title="Giới thiệu về cấu trúc Astro"
+	description="Trang giới thiệu giải thích ví dụ về pages, layouts và components trong Astro."
+>
+	<Header />
+
+	<main class="mx-auto w-full max-w-7xl px-4 py-6 pb-16 sm:px-6 lg:px-8 lg:py-10 lg:pb-20">
+		<section class="rounded-[1.75rem] border border-stone-700/10 bg-stone-50/80 p-5 shadow-[0_20px_50px_rgba(63,37,18,0.12)] sm:p-8">
+			<SectionHeading
+				eyebrow="Trang tĩnh"
+				title="Giới thiệu"
+				description="File này nằm trong src/pages/gioi-thieu.astro nên route tự động là /gioi-thieu. Đây là một trong những điểm dễ học nhất của Astro."
+			/>
+
+			<div class="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+				<article class="rounded-3xl border border-stone-700/10 bg-stone-50/80 p-5 shadow-[0_20px_50px_rgba(63,37,18,0.12)]">
+					<h2 class="mb-3 text-[1.3rem]">1. Pages</h2>
+					<p class="text-[1.05rem] leading-7 text-stone-600">
+						Mỗi file trong <code>src/pages</code> là một route. Bạn không cần tự viết file
+						router riêng.
+					</p>
+				</article>
+
+				<article class="rounded-3xl border border-stone-700/10 bg-stone-50/80 p-5 shadow-[0_20px_50px_rgba(63,37,18,0.12)]">
+					<h2 class="mb-3 text-[1.3rem]">2. Layouts</h2>
+					<p class="text-[1.05rem] leading-7 text-stone-600">
+						Những phần dùng chung như thẻ <code>&lt;head&gt;</code>, meta, header, footer nên đặt
+						trong layout để tái sử dụng.
+					</p>
+				</article>
+
+				<article class="rounded-3xl border border-stone-700/10 bg-stone-50/80 p-5 shadow-[0_20px_50px_rgba(63,37,18,0.12)]">
+					<h2 class="mb-3 text-[1.3rem]">3. Components</h2>
+					<p class="text-[1.05rem] leading-7 text-stone-600">
+						Phần giao diện lặp lại nhiều lần như card, nav, hero nên tách thành component
+						riêng.
+					</p>
+				</article>
+			</div>
+		</section>
+	</main>
+</Layout>

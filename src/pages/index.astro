@@ -1,11 +1,189 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import FeatureGrid from "../components/FeatureGrid.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import Counter from "../components/Counter.tsx";
+import { exampleArticles, learningPath, astroConcepts } from "../data/astro-content";
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const features = [
+	{
+		title: "Định tuyến theo file",
+		description:
+			"Chỉ cần tạo file trong src/pages là Astro tự sinh route cho bạn.",
+		href: "/gioi-thieu",
+		linkText: "Xem trang giới thiệu",
+	},
+	{
+		title: "Component Astro",
+		description:
+			"Dùng .astro cho các phần UI tĩnh, nhanh, dễ đọc và dễ tách layout.",
+		href: "/huong-dan",
+		linkText: "Xem cách tổ chức",
+	},
+	{
+		title: "Framework UI khi cần",
+		description:
+			"Chỉ hydrate React cho phần cần tương tác, không bắt buộc dùng toàn bộ trang.",
+		href: "/demo",
+		linkText: "Xem demo React trong Astro",
+	},
+];
 ---
 
-<Layout>
-	<Welcome />
+<Layout
+	title="Học Astro cơ bản"
+	description="Một website Astro cơ bản gồm layout, nhiều trang, component Astro và component React."
+>
+	<Header />
+
+	<main
+		class="mx-auto w-full max-w-7xl px-4 py-6 pb-16 sm:px-6 lg:px-8 lg:py-10 lg:pb-20"
+	>
+		<Hero
+			title="Website Astro cơ bản để bạn học đúng cách"
+			description="Trang này được tách thành layout, components và pages riêng biệt để bạn dễ hiểu luồng làm việc của Astro."
+			primaryHref="/huong-dan"
+			primaryLabel="Xem hướng dẫn"
+			secondaryHref="/demo"
+			secondaryLabel="Mở trang demo"
+		/>
+
+		<section
+			class="mt-6 rounded-[1.75rem] border border-stone-700/10 bg-stone-50/80 p-5 shadow-[0_20px_50px_rgba(63,37,18,0.12)] sm:p-8"
+		>
+			<SectionHeading
+				eyebrow="Vì sao cấu trúc này hợp lý"
+				title="Bạn học Astro nhanh hơn khi chia đúng vai trò"
+				description="Trang, layout và component nên được tách rõ ràng. Khi phần nào cần tương tác, bạn mới đưa React vào đúng cho phần đó."
+			/>
+
+			<div class="mt-8">
+				<FeatureGrid items={features} />
+			</div>
+		</section>
+
+		<section
+			class="mt-6 rounded-[1.75rem] border border-stone-700/10 bg-stone-50/80 p-5 shadow-[0_20px_50px_rgba(63,37,18,0.12)] sm:p-8"
+		>
+			<SectionHeading
+				eyebrow="Hydration có chọn lọc"
+				title="Đây là một React component được nạp bằng client:load"
+				description="Phần nội dung xung quanh vẫn là HTML tĩnh từ Astro. Chỉ nút đếm bên dưới mới cần JavaScript ở client."
+			/>
+
+			<div
+				class="mt-6 rounded-3xl border border-stone-700/10 bg-stone-50/80 p-5 shadow-[0_20px_50px_rgba(63,37,18,0.12)] sm:p-6"
+			>
+				<Counter client:load />
+			</div>
+		</section>
+
+		<section
+			class="mt-6 rounded-4xl border border-stone-200/60 bg-white/50 p-8 shadow-xl backdrop-blur-md sm:p-12"
+		>
+			<SectionHeading
+				eyebrow="Kiến thức nhanh"
+				title="Nắm vững các khái niệm cốt lõi"
+				description="Dưới đây là những trụ cột giúp Astro trở nên khác biệt và mạnh mẽ."
+			/>
+
+			<div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+				{
+					astroConcepts.slice(0, 3).map((concept) => (
+						<article class="rounded-2xl border border-stone-100 bg-white/50 p-6 transition-all hover:bg-white hover:shadow-md">
+							<h3 class="font-bold text-stone-900">{concept.name}</h3>
+							<p class="mt-2 text-sm text-stone-600 leading-relaxed">{concept.what}</p>
+						</article>
+					))
+				}
+			</div>
+
+			<div class="mt-8 text-center">
+				<a href="/huong-dan" class="inline-flex items-center gap-2 font-bold text-orange-600 hover:text-orange-700">
+					Xem tất cả kiến thức
+					<svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+						<path d="M13 7l5 5-5 5M6 7l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/>
+					</svg>
+				</a>
+			</div>
+		</section>
+
+		<section
+			class="mt-6 rounded-[1.75rem] border border-stone-700/10 bg-stone-50/80 p-5 shadow-[0_20px_50px_rgba(63,37,18,0.12)] sm:p-8"
+		>
+			<SectionHeading
+				eyebrow="Lộ trình học"
+				title="Những gì bạn nên thử tiếp theo trong Astro"
+				description="Phần này giúp bạn nối từ ví dụ đơn giản hiện tại sang các tình huống hay gặp hơn trong dự án thật."
+			/>
+
+
+			<div class="mt-8 grid gap-4 lg:grid-cols-2">
+				{
+					learningPath.map((item, index) => (
+						<article
+							data-reveal
+							style={`--reveal-delay:${index * 80}ms`}
+							class="rounded-3xl border border-stone-700/10 bg-white/70 p-5 transition-transform duration-300 hover:-translate-y-1 sm:p-6"
+						>
+							<p class="text-xs font-semibold uppercase tracking-[0.18em] text-orange-900">
+								{item.step}
+							</p>
+							<h3 class="mt-3 text-xl font-semibold sm:text-2xl">
+								{item.title}
+							</h3>
+							<p class="mt-3 text-base leading-7 text-stone-600">
+								{item.description}
+							</p>
+						</article>
+					))
+				}
+			</div>
+		</section>
+
+		<section
+			class="mt-6 rounded-[1.75rem] border border-stone-700/10 bg-stone-50/80 p-5 shadow-[0_20px_50px_rgba(63,37,18,0.12)] sm:p-8"
+		>
+			<SectionHeading
+				eyebrow="Route động"
+				title="Ví dụ bài viết tạo từ cùng một template"
+				description="Ba thẻ dưới đây dẫn tới các trang được build từ file route động [slug].astro để bạn nhìn rõ cách Astro nhân bản nhiều trang."
+			/>
+
+			<div class="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+				{
+					exampleArticles.map((article, index) => (
+						<article
+							data-reveal
+							style={`--reveal-delay:${index * 100}ms`}
+							class="rounded-3xl border border-stone-700/10 bg-white/70 p-5 transition-transform duration-300 hover:-translate-y-1 sm:p-6"
+						>
+							<div class="flex flex-wrap gap-2 text-xs">
+								<span class="rounded-full bg-orange-100/80 px-3 py-1.5 text-orange-900">
+									{article.level}
+								</span>
+								<span class="rounded-full bg-stone-200/80 px-3 py-1.5 text-stone-700">
+									{article.readTime}
+								</span>
+							</div>
+							<h3 class="mt-4 text-xl font-semibold">
+								{article.title}
+							</h3>
+							<p class="mt-3 text-base leading-7 text-stone-600">
+								{article.summary}
+							</p>
+							<a
+								class="mt-5 inline-flex rounded-full bg-stone-900 px-4 py-2.5 text-sm font-semibold text-white no-underline transition-colors hover:bg-stone-700"
+								href={`/bai-viet/${article.slug}`}
+							>
+								Mở bài viết mẫu
+							</a>
+						</article>
+					))
+				}
+			</div>
+		</section>
+	</main>
 </Layout>

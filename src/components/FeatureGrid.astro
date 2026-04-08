@@ -1,0 +1,32 @@
+---
+interface FeatureItem {
+	title: string;
+	description: string;
+	href: string;
+	linkText: string;
+}
+
+interface Props {
+	items: FeatureItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+	{
+		items.map((item, index) => (
+			<article
+				data-reveal
+				style={`--reveal-delay:${index * 90}ms`}
+				class="rounded-3xl border border-stone-700/10 bg-stone-50/80 p-5 shadow-[0_20px_50px_rgba(63,37,18,0.12)] transition-transform duration-300 hover:-translate-y-1 sm:p-6"
+			>
+				<h3 class="mb-3 text-xl font-semibold sm:text-2xl">{item.title}</h3>
+				<p class="text-base leading-7 text-stone-600">{item.description}</p>
+				<a class="mt-4 inline-block font-bold text-orange-900 no-underline" href={item.href}>
+					{item.linkText}
+				</a>
+			</article>
+		))
+	}
+</div>

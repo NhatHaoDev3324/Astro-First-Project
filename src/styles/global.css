@@ -1,0 +1,112 @@
+@import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap");
+@import "tailwindcss";
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family: "Be Vietnam Pro", sans-serif;
+    background:
+      radial-gradient(circle at top left, rgba(184, 92, 56, 0.18), transparent 28%),
+      radial-gradient(circle at top right, rgba(68, 95, 83, 0.14), transparent 24%),
+      linear-gradient(180deg, #f8f4ed 0%, #f3ecdf 100%);
+  }
+
+  body {
+    @apply min-h-screen min-w-80 bg-transparent text-stone-900;
+  }
+
+  img,
+  svg,
+  video,
+  canvas {
+    @apply max-w-full;
+  }
+
+  a {
+    @apply text-inherit;
+  }
+
+  code {
+    @apply rounded-md border border-orange-200/70 bg-orange-100/70 px-1.5 py-0.5 font-mono text-[0.95em];
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer utilities {
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+    transition:
+      opacity 700ms ease,
+      transform 700ms ease;
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+  }
+
+  [data-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .animate-float-soft {
+    animation: float-soft 6s ease-in-out infinite;
+  }
+
+  .animate-sheen {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .animate-sheen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-130%);
+    background: linear-gradient(115deg, transparent, rgba(255,255,255,.24), transparent);
+    animation: sheen 4.5s ease-in-out infinite;
+  }
+}
+
+@keyframes float-soft {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes sheen {
+  0%, 70%, 100% {
+    transform: translateX(-130%);
+  }
+  82% {
+    transform: translateX(130%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .animate-float-soft,
+  .animate-sheen::after {
+    animation: none;
+  }
+}

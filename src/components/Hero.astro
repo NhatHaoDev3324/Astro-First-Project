@@ -1,0 +1,41 @@
+---
+interface Props {
+	title: string;
+	description: string;
+	primaryHref: string;
+	primaryLabel: string;
+	secondaryHref: string;
+	secondaryLabel: string;
+}
+
+const { title, description, primaryHref, primaryLabel, secondaryHref, secondaryLabel } =
+	Astro.props;
+---
+
+<section
+	data-reveal
+	class="grid items-end gap-6 rounded-[2rem] border border-stone-700/10 bg-stone-50/80 p-5 shadow-[0_20px_50px_rgba(63,37,18,0.12)] sm:p-8 lg:grid-cols-[1.45fr_0.85fr] lg:p-10"
+>
+	<div>
+		<p class="mb-3 text-xs uppercase tracking-[0.12em] text-orange-900">Astro cơ bản</p>
+		<h1 class="max-w-[12ch] text-balance text-4xl font-semibold leading-none tracking-[-0.04em] sm:text-5xl md:text-6xl xl:text-7xl">
+			{title}
+		</h1>
+		<p class="mt-4 max-w-3xl text-pretty text-base leading-7 text-stone-600 sm:text-lg">{description}</p>
+	</div>
+
+	<div class="animate-float-soft flex flex-col gap-3 sm:flex-row lg:flex-col">
+		<a
+			class="animate-sheen inline-flex min-h-12 items-center justify-center rounded-full bg-orange-700 px-5 py-3 text-sm font-bold text-white no-underline transition-colors hover:bg-orange-800 sm:text-base"
+			href={primaryHref}
+		>
+			{primaryLabel}
+		</a>
+		<a
+			class="inline-flex min-h-12 items-center justify-center rounded-full border border-stone-700/10 bg-white/50 px-5 py-3 text-sm font-bold no-underline transition-colors hover:bg-white/80 sm:text-base"
+			href={secondaryHref}
+		>
+			{secondaryLabel}
+		</a>
+	</div>
+</section>

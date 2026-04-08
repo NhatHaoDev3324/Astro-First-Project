@@ -1,0 +1,104 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { astroConcepts, advancedTopics, bestPractices } from '../data/astro-content';
+---
+
+<Layout
+	title="Trung tâm Kiến thức Astro"
+	description="Tất cả kiến thức từ cơ bản đến nâng cao về Astro framework."
+>
+	<Header />
+
+	<main class="mx-auto w-full max-w-7xl px-4 py-6 pb-16 sm:px-6 lg:px-8 lg:py-10 lg:pb-20">
+		<!-- Introduction -->
+		<section class="rounded-4xl border border-stone-200/60 bg-white/50 p-8 shadow-xl backdrop-blur-md sm:p-12">
+			<SectionHeading
+				eyebrow="Kiến thức toàn diện"
+				title="Học Astro từ A đến Z"
+				description="Astro không chỉ là một framework web tĩnh. Đây là một nền tảng mạnh mẽ giúp bạn xây dựng website nhanh nhất có thể với kiến trúc Islands hiện đại."
+			/>
+		</section>
+
+		<!-- Core Concepts -->
+		<section class="mt-8">
+			<div class="mb-8 flex items-center gap-4">
+				<h2 class="text-3xl font-bold text-stone-900">Khái niệm Cốt lõi</h2>
+				<div class="h-px flex-1 bg-linear-to-r from-stone-200 to-transparent"></div>
+			</div>
+			
+			<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+				{astroConcepts.map((concept) => (
+					<article class="group rounded-3xl border border-stone-200/60 bg-white p-6 shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+						<div class="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-50 text-orange-600 transition-colors group-hover:bg-orange-600 group-hover:text-white">
+							<svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+								<path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0012 18.75c-1.03 0-1.9-.4-2.59-1.177z" stroke-linecap="round" stroke-linejoin="round"/>
+							</svg>
+						</div>
+						<h3 class="text-xl font-bold text-stone-900">{concept.name}</h3>
+						<p class="mt-2 text-sm font-medium text-orange-600">{concept.what}</p>
+						<p class="mt-3 text-base leading-relaxed text-stone-600">{concept.use}</p>
+						<div class="mt-4 border-t border-stone-100 pt-4">
+							<p class="text-xs italic text-stone-400">{concept.details}</p>
+						</div>
+					</article>
+				))}
+			</div>
+		</section>
+
+		<!-- Advanced Topics -->
+		<section class="mt-16">
+			<div class="mb-8 flex items-center gap-4">
+				<h2 class="text-3xl font-bold text-stone-900">Chủ đề Nâng cao</h2>
+				<div class="h-px flex-1 bg-linear-to-r from-stone-200 to-transparent"></div>
+			</div>
+
+			<div class="grid gap-6 md:grid-cols-3">
+				{advancedTopics.map((topic) => (
+					<div class="rounded-3xl bg-stone-900 p-8 text-white shadow-2xl relative overflow-hidden">
+						<div class="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-orange-500/10 blur-3xl"></div>
+						<h3 class="text-xl font-bold text-orange-400">{topic.title}</h3>
+						<p class="mt-4 text-stone-300 leading-relaxed">{topic.description}</p>
+						<div class="mt-6">
+							<code class="rounded-lg bg-white/10 px-3 py-2 text-xs text-orange-200 border border-white/5">
+								{topic.code}
+							</code>
+						</div>
+					</div>
+				))}
+			</div>
+		</section>
+
+		<!-- Best Practices -->
+		<section class="mt-16">
+			<div class="mb-8 flex items-center gap-4">
+				<h2 class="text-3xl font-bold text-stone-900">Lời khuyên (Best Practices)</h2>
+				<div class="h-px flex-1 bg-linear-to-r from-stone-200 to-transparent"></div>
+			</div>
+
+			<div class="rounded-4xl bg-orange-600 p-8 text-white sm:p-12">
+				<div class="grid gap-8 sm:grid-cols-3">
+					{bestPractices.map((practice) => (
+						<div class="relative pl-8 border-l border-white/20">
+							<span class="absolute left-0 top-0 text-4xl font-black text-white/10 select-none">!</span>
+							<h4 class="text-lg font-bold">{practice.title}</h4>
+							<p class="mt-2 text-orange-100 leading-relaxed">{practice.advice}</p>
+						</div>
+					))}
+				</div>
+			</div>
+		</section>
+
+		<!-- Call to Action -->
+		<section class="mt-16 rounded-4xl bg-linear-to-br from-stone-50 to-orange-50 p-12 text-center border border-orange-100/50">
+			<h2 class="text-3xl font-bold text-stone-900">Bạn đã sẵn sàng chưa?</h2>
+			<p class="mt-4 text-lg text-stone-600 max-w-2xl mx-auto">Hãy áp dụng những kiến thức này vào dự án của bạn ngay hôm nay để thấy sự khác biệt về tốc độ và trải nghiệm người dùng.</p>
+			<div class="mt-8 flex justify-center gap-4">
+				<a href="/demo" class="rounded-full bg-stone-900 px-8 py-4 font-bold text-white transition-transform hover:scale-105 active:scale-95">Xem Demo Thực tế</a>
+				<a href="/" class="rounded-full border border-stone-900 px-8 py-4 font-bold text-stone-900 transition-transform hover:scale-105 active:scale-95">Quay về Trang chủ</a>
+			</div>
+		</section>
+	</main>
+</Layout>
+

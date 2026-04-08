@@ -1,0 +1,159 @@
+---
+const links = [
+	{ href: '/', label: 'Trang chủ' },
+	{ href: '/gioi-thieu', label: 'Giới thiệu' },
+	{ href: '/tong-quan', label: 'Tổng quan' },
+	{ href: '/huong-dan', label: 'Hướng dẫn' },
+	{ href: '/demo', label: 'Demo' },
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-7xl">
+	<div class="relative overflow-hidden rounded-4xl border border-white/20 bg-white/70 backdrop-blur-2xl shadow-[0_8px_32px_rgba(0,0,0,0.12)] transition-all duration-500" data-header-container>
+		<div class="flex h-16 items-center justify-between px-6 sm:px-8">
+			<!-- Logo -->
+			<a href="/" class="group flex items-center gap-3 no-underline">
+				<div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-linear-to-br from-orange-500 to-orange-600 text-white shadow-lg shadow-orange-500/30 transition-transform duration-300 group-hover:scale-110">
+					<svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+						<path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round"/>
+					</svg>
+				</div>
+				<span class="text-base font-extrabold uppercase tracking-widest text-stone-900 sm:text-lg">Astro VN</span>
+			</a>
+
+			<!-- Desktop Nav -->
+			<nav class="hidden md:block">
+				<ul class="flex list-none items-center gap-1 p-0">
+					{links.map((link) => (
+						<li>
+							<a
+								href={link.href}
+								class:list={[
+									"relative px-4 py-2 text-sm font-semibold transition-all duration-300 rounded-full",
+									currentPath === link.href 
+										? "text-orange-600 bg-orange-50"
+										: "text-stone-600 hover:text-stone-900 hover:bg-stone-100/50"
+								]}
+							>
+								{link.label}
+								{currentPath === link.href && (
+									<span class="absolute -bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-orange-500"></span>
+								)}
+							</a>
+						</li>
+					))}
+				</ul>
+			</nav>
+
+			<!-- Mobile Toggle -->
+			<button
+				type="button"
+				class="group relative flex h-11 w-11 items-center justify-center rounded-2xl transition hover:bg-stone-100 md:hidden"
+				aria-label="Menu"
+				data-menu-toggle
+			>
+				<div class="relative h-5 w-5">
+					<span class="absolute left-0 top-1 h-0.5 w-5 rounded-full bg-stone-900 transition-all duration-300 group-aria-expanded:top-2.5 group-aria-expanded:rotate-45"></span>
+					<span class="absolute left-0 top-2.5 h-0.5 w-5 rounded-full bg-stone-900 transition-all duration-200 group-aria-expanded:opacity-0 group-aria-expanded:scale-0"></span>
+					<span class="absolute left-0 top-4 h-0.5 w-5 rounded-full bg-stone-900 transition-all duration-300 group-aria-expanded:top-2.5 group-aria-expanded:-rotate-45"></span>
+				</div>
+			</button>
+		</div>
+
+		<!-- Mobile Menu Panels -->
+		<div class="max-h-0 overflow-hidden transition-[max-height] duration-500 ease-in-out md:hidden" data-mobile-menu>
+			<div class="border-t border-stone-200/50 px-6 py-8">
+				<nav>
+					<ul class="flex flex-col gap-2 list-none p-0">
+						{links.map((link, i) => (
+							<li class="menu-item translate-y-4 opacity-0 transition-all duration-500">
+								<a
+									href={link.href}
+									class:list={[
+										"flex items-center justify-between p-4 rounded-2xl text-lg font-bold no-underline transition-all duration-300",
+										currentPath === link.href
+											? "bg-orange-600 text-white shadow-lg shadow-orange-600/20"
+											: "bg-stone-50 text-stone-700 hover:bg-orange-50 hover:text-orange-600"
+									]}
+									data-menu-link
+								>
+									<span>{link.label}</span>
+									<svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+										<path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+									</svg>
+								</a>
+							</li>
+						))}
+					</ul>
+				</nav>
+
+				<div class="mt-8 rounded-3xl bg-linear-to-br from-stone-900 to-stone-800 p-6 text-white shadow-xl">
+					<h3 class="text-sm font-bold uppercase tracking-widest text-orange-400">Khám phá ngay</h3>
+					<p class="mt-2 text-sm leading-relaxed text-stone-300">Bắt đầu hành trình xây dựng website đỉnh cao với Astro VN.</p>
+					<div class="mt-4 flex items-center justify-between">
+						<div class="flex -space-x-2">
+							{[1,2,3].map(i => <div class={`h-8 w-8 rounded-full border-2 border-stone-800 bg-stone-${700-i*100}`}></div>)}
+						</div>
+						<span class="text-xs font-medium text-stone-400">1.2k+ thành viên</span>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</header>
+
+<div class="h-24"></div> <!-- Spacer -->
+
+<script is:inline>
+	const container = document.querySelector('[data-header-container]');
+	const toggle = document.querySelector('[data-menu-toggle]');
+	const menu = document.querySelector('[data-mobile-menu]');
+	const menuItems = document.querySelectorAll('.menu-item');
+	const links = document.querySelectorAll('[data-menu-link]');
+
+	if (toggle && menu && container) {
+		const toggleState = (force) => {
+			const isExpanded = force !== undefined ? force : toggle.getAttribute('aria-expanded') === 'true';
+			const newState = !isExpanded;
+
+			toggle.setAttribute('aria-expanded', String(newState));
+			
+			if (newState) {
+				menu.style.maxHeight = menu.scrollHeight + 'px';
+				container.classList.remove('bg-white/70');
+				container.classList.add('bg-white');
+				
+				menuItems.forEach((item, i) => {
+					setTimeout(() => {
+						item.classList.remove('translate-y-4', 'opacity-0');
+					}, 100 + i * 50);
+				});
+			} else {
+				menu.style.maxHeight = '0';
+				container.classList.add('bg-white/70');
+				container.classList.remove('bg-white');
+				
+				menuItems.forEach((item) => {
+					item.classList.add('translate-y-4', 'opacity-0');
+				});
+			}
+		};
+
+		toggle.addEventListener('click', () => toggleState());
+		links.forEach(link => link.addEventListener('click', () => toggleState(true)));
+
+		window.addEventListener('resize', () => {
+			if (window.innerWidth >= 768 && toggle.getAttribute('aria-expanded') === 'true') {
+				toggleState(true);
+			}
+		});
+
+		window.addEventListener('keydown', (e) => {
+			if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+				toggleState(true);
+			}
+		});
+	}
+</script>
