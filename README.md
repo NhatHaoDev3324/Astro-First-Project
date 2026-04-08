@@ -104,6 +104,6 @@ Dự án này được thiết kế như một lộ trình học tập:
 
 Dự án được thực hiện với tình yêu dành cho cộng đồng lập trình Việt Nam. Mọi đóng góp về code hoặc ý tưởng đều được chào đón!
 
-- **Kho lưu trữ**: [GitHub Repo](https://github.com/NhatHaoDev3324/Astrro-First-Project)
+- **Kho lưu trữ**: [GitHub Repo](https://github.com/NhatHaoDev3324/Astro-First-Project)
 
 Copyright © 2026 **Astro VN Team**. Cấp phép dưới quyền MIT License.
